@@ -38,15 +38,15 @@ Run through the container, same as the export:
 
 ## Things to know when changing pages
 
-- **New pages must be reachable by the exporter.** It crawls links starting from `/`. The index is intentionally blank (background only) and links to nothing, so every page has to be listed in `paths` in `config/export.php` (as `about` is), or it will not be exported.
+- **New pages must be reachable by the exporter.** It crawls links starting from `/`. Link the page from the header, or list it in `paths` in `config/export.php` (as `about` is), or it will not be exported.
 - **Use root-relative asset URLs** (`/profile.jpg`, not `profile.jpg`). Pages are exported as `name/index.html`, so relative paths break.
 - **Static assets go in `public/`**, which is copied into `dist/` on export. `dist/` is emptied before each export, so never put anything only in `dist/`.
 - No database, sessions, forms or anything else that needs a server at request time.
 
 ## Pages
 
-- `/` — `resources/views/home.blade.php`: empty layout, just the animated background and footer.
-- `/about` — `resources/views/about.blade.php`: the CV / about me page.
+- `/` — `resources/views/home.blade.php`: squares that spell Chris Sutton, an introduction and a "Make a mess" / "Refactor" button. The animation is `public/squares.js`.
+- `/about` — `resources/views/about.blade.php`: the CV.
 - `/articles`, `/article/{article}` — placeholder routes, not currently exported.
 
 Layout lives in `resources/views/components/layout/`. Styling is Tailwind via the CDN script, not a Vite build.

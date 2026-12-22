@@ -1,9 +1,5 @@
-
-<div class="container">
-    <div class="my-4 py-4 border-b max-w-4xl mx-auto">
-        <div class="flex gap-4 items-center">
-            <div class="w-6 h-6 bg-white"></div>
-            <div class=""><span class="font-semibold">chris</span><span class="font-thin">sutton.co.uk</span></div>
-        </div>
-    </div>
-</div>
+<footer class="mx-auto flex w-full max-w-6xl flex-wrap gap-x-8 px-5 py-6 sm:px-8">
+    <a href="mailto:suttsc@gmail.com" class="flex min-h-11 items-center underline underline-offset-4 hover:text-coral-pale">Email me</a>
+    <a href="https://www.linkedin.com/in/chris-sutton-869215251" target="_blank" rel="noopener"
+       class="flex min-h-11 items-center underline underline-offset-4 hover:text-coral-pale">LinkedIn</a>
+</footer>

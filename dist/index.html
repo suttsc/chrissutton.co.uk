@@ -1,116 +1,74 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth antialiased">
+<html lang="en-GB" class="scroll-smooth antialiased">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSINCiAgICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4NCjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjQiIGZpbGw9IiM2QjQ2QzEiLz4NCjxwYXRoIGQ9Ik05IDZMNCAxMkw5IDE4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KPHBhdGggZD0iTTE1IDZMMjAgMTJMMTUgMTgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4=" type="image/svg+xml">
+        <title>Chris Sutton, lead web developer</title>
+        <meta name="description" content="Chris Sutton is a lead web developer in Taunton, Somerset, working mostly in PHP and Laravel.">
+        <meta name="theme-color" content="#2a226f">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
-
-        <title>Chris Sutton - PHP / Laravel Developer</title>
-
-        <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100;300;600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
 
-        <!-- Styles -->
-        
         <script src="https://cdn.tailwindcss.com"></script>
         <script>
             tailwind.config = {
                 theme: {
-                    container: {
-                        center: true,
-                        padding: '1rem',
+                    extend: {
+                        colors: {
+                            indigo: { DEFAULT: '#2a226f', deep: '#1b1550', pale: '#dcd9f5' },
+                            coral: { DEFAULT: '#ff7a59', pale: '#ffb199' },
+                        },
+                        fontFamily: { sans: ['Epilogue', 'sans-serif'] },
                     },
                 },
             }
         </script>
         <style>
-            html {
-                height: 100%;
-                overflow-x: hidden;
-            }
             body {
-                height: 100%;
-                background: #101010 url("/bg.png") repeat;
-
-                font-family: 'Epilogue', sans-serif;
+                background: #2a226f;
             }
-            @keyframes l2r {
-                from {
-                    left: -50vw;
-                }
-                to {
-                    left: 150vw;
-                }
-            }
-            @keyframes r2l {
-                from {
-                    right: -50vw;
-                }
-                to {
-                    right: 150vw;
-                }
+            :focus-visible {
+                outline: 3px solid #ffb199;
+                outline-offset: 4px;
             }
         </style>
-
     </head>
-    <body class="antialiased text-gray-100">
-        <div class="fixed inset-0  -z-10">
-    <div id="background-container" class="absolute inset-0  overflow-hidden">
-    </div>
-    <div class="backdrop-blur absolute inset-0 opacity-50"
-        style="background: linear-gradient(45deg, rgb(0 0 0) 0%, rgb(42 34 111) 100%);"
-    ></div>
-</div>
-<script>
-    const sizes = [2, 4, 8, 16, 32, 16];
-    const directions = ['l2r', 'r2l'];
-    const container = document.getElementById('background-container');
+    <body class="flex min-h-screen flex-col font-sans text-white">
+        <header class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 px-5 py-5 sm:px-8">
+    <a href="/" class="flex min-h-11 items-center gap-3 text-lg font-semibold hover:text-coral-pale">
+        <span aria-hidden="true" class="h-5 w-5 bg-white"></span>
+        chrissutton.co.uk
+    </a>
+    <nav aria-label="Main">
+        <a href="/about"            class="flex min-h-11 items-center text-lg underline underline-offset-4 hover:text-coral-pale">About</a>
+    </nav>
+</header>
+        <main class="flex-auto">
+            <canvas id="squares" role="img" aria-label="Squares spelling Chris Sutton"
+            class="block w-full" style="height: clamp(200px, min(48vw, 52vh), 560px)"></canvas>
 
-    sizes.forEach((size, i) => {
-        const div = document.createElement('div');
-        const delay = Math.floor(Math.random() * 30);
-        const speed = Math.floor(Math.random() * 20) + 20;
-        const dir = directions[Math.floor(Math.random() * 2)];
-        const y = ((90 / sizes.length) * i) + 5;
-        const color = '#' + (Math.floor(Math.random() * 16)).toString(16).repeat(3);
-
-        div.classList.add('absolute', `w-${size}`, `h-${size}`, 'opacity-20');
-        div.style[dir === 'l2r' ? 'left' : 'right'] = '-50vw';
-        div.style.top = `${y}vh`;
-        div.style.animation = `${dir} ${speed}s linear ${delay}s infinite`;
-        div.style.backgroundColor = color;
-
-        container.appendChild(div);
-    });
-
-</script>
-
-        <div class="min-h-full flex flex-col">
-            <div class="">
-                 <div class="container">
-    
-    
-</div>
-
-             </div>
-            <div class="flex-auto flex justify-center items-center h-full">
-                <div class="container">
-                
-                </div>
-            </div>
-            <div class="">
-                 <div class="container">
-    <div class="my-4 py-4 border-b max-w-4xl mx-auto">
-        <div class="flex gap-4 items-center">
-            <div class="w-6 h-6 bg-white"></div>
-            <div class=""><span class="font-semibold">chris</span><span class="font-thin">sutton.co.uk</span></div>
+    <div class="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-x-16 gap-y-8 px-5 py-8 sm:px-8">
+        <div class="max-w-2xl">
+            <h1 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl sm:leading-tight">
+                I build web apps and keep&nbsp;them&nbsp;tidy.
+            </h1>
+            <p class="mt-4 text-lg leading-relaxed text-indigo-pale">
+                I'm Chris Sutton, a lead web developer in Taunton, Somerset. I split my time between
+                hands-on architecture work and leading a team, mostly in PHP and Laravel.
+            </p>
         </div>
+        <button id="squares-toggle" type="button" hidden
+                class="min-h-14 bg-coral px-7 pt-1 text-lg font-semibold text-indigo-deep hover:bg-coral-pale">Make a mess</button>
     </div>
-</div>
-             </div>
-        </div>
-    </body>
+        </main>
+        <footer class="mx-auto flex w-full max-w-6xl flex-wrap gap-x-8 px-5 py-6 sm:px-8">
+    <a href="mailto:suttsc@gmail.com" class="flex min-h-11 items-center underline underline-offset-4 hover:text-coral-pale">Email me</a>
+    <a href="https://www.linkedin.com/in/chris-sutton-869215251" target="_blank" rel="noopener"
+       class="flex min-h-11 items-center underline underline-offset-4 hover:text-coral-pale">LinkedIn</a>
+</footer>
+                <script src="/squares.js"></script>
+        </body>
 </html>

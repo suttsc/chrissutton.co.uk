@@ -8,7 +8,6 @@ class ExportTest extends TestCase
 {
     public function test_the_about_page_is_listed_for_export(): void
     {
-        // The index links to nothing, so the crawler cannot discover pages on its own.
         $this->assertContains('about', config('export.paths'));
     }
 

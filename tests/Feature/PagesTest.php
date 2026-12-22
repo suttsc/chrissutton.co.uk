@@ -6,14 +6,16 @@ use Tests\TestCase;
 
 class PagesTest extends TestCase
 {
-    public function test_the_index_renders_the_background_with_no_content(): void
+    public function test_the_index_shows_the_squares_and_introduction(): void
     {
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('id="background-container"', false);
-        $response->assertDontSee('<h1', false);
-        $response->assertDontSee('Senior PHP and Laravel Developer');
+        $response->assertSee('id="squares"', false);
+        $response->assertSee('src="/squares.js"', false);
+        $response->assertSee("I'm Chris Sutton, a lead web developer", false);
+        $response->assertSee('href="/about"', false);
+        $this->assertFileExists(public_path('squares.js'));
     }
 
     public function test_the_about_page_shows_the_cv(): void
@@ -21,9 +23,11 @@ class PagesTest extends TestCase
         $response = $this->get('/about');
 
         $response->assertOk();
-        $response->assertSee('id="background-container"', false);
         $response->assertSee('Chris Sutton</h1>', false);
-        $response->assertSee('Senior PHP and Laravel Developer');
+        $response->assertSee('Lead PHP and Laravel Developer');
+        $response->assertSee('Key skills');
+        $response->assertDontSee('looking for');
+        $response->assertDontSee('£');
     }
 
     public function test_the_about_page_uses_root_relative_asset_urls(): void
