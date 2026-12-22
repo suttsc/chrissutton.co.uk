@@ -4,22 +4,36 @@ import profile from '../assets/profile.jpg';
 import Layout from '../layouts/Layout.astro';
 
 const skills = [
-    { name: 'Languages', list: 'PHP 8.4, JavaScript, MySQL, MSSQL, C#, HTML/CSS' },
+    { name: 'AI', list: 'Coding agents (Claude Code and similar), AI chat, AI APIs, written guidelines for agents in each repository' },
+    { name: 'Languages', list: 'PHP 8.5, JavaScript, MySQL, MSSQL, C#, HTML/CSS' },
     { name: 'Frameworks', list: 'Laravel, Filament, Livewire, Alpine.js, Vue.js, Tailwind' },
+    { name: 'DevOps and tools', list: 'AWS (Lambda, EC2, RDS, S3), Redis, Git, CI/CD, Sentry, Jira' },
+    { name: 'Practices', list: 'Static analysis (PHPStan), automated testing (Pest PHP), SOLID principles' },
+];
+
+const aiUses = [
     {
-        name: 'DevOps and tools',
-        list: 'AWS (Lambda, EC2, RDS, S3), Redis, Git, CI/CD, Sentry, Jira, AI tools (code, chat, APIs)',
+        title: 'Working through a problem',
+        text: "I talk a problem through with an agent in the terminal, try a few approaches and keep the one that fits. I decide the design and the shape of the solution.",
     },
     {
-        name: 'Practices',
-        list: 'Static analysis (PHPStan), automated testing (Pest PHP), SOLID principles',
+        title: 'Handing work over',
+        text: 'Self-contained jobs go to agents running in the background while I work on something else.',
+    },
+    {
+        title: 'Setting the rules',
+        text: 'Each repository gets clear guidelines covering its structure, its conventions and any hard rules. Agents then build against tests, so we both know what done looks like.',
+    },
+    {
+        title: 'Checking the result',
+        text: 'AI can be confidently wrong about an API that has changed, and it will follow a flawed instruction to the letter. Everything gets read and reviewed before it ships.',
     },
 ];
 ---
 
 <Layout
     title="About Chris Sutton"
-    description="Chris Sutton's CV: lead PHP and Laravel developer in Taunton, Somerset, with 12 years of web development."
+    description="Chris Sutton's CV: lead PHP and Laravel developer in Taunton, Somerset, who uses AI every day to solve problems."
 >
     <div class="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
         <div class="flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-12">
@@ -35,18 +49,36 @@ const skills = [
             <div>
                 <h1 class="text-5xl font-bold tracking-tight sm:text-7xl">Chris Sutton</h1>
                 <p class="mt-3 text-xl font-semibold sm:text-2xl">Lead PHP and Laravel Developer</p>
-                <p class="mt-2 text-lg text-indigo-pale">12 years of web development, 5 years of Laravel</p>
+                <p class="mt-2 text-lg text-indigo-pale">12 years of web development, 5 years of Laravel, AI every day</p>
                 <p class="text-lg text-indigo-pale">Taunton, Somerset, UK</p>
             </div>
         </div>
 
         <section class="mt-14 max-w-3xl">
             <h2 class="text-3xl font-bold tracking-tight">Summary</h2>
-            <p class="mt-4 text-lg leading-relaxed text-indigo-pale">
-                I've spent 12 years in web development, the last 5 specialising in Laravel. I've built eCommerce
-                platforms, led projects that increased client revenue, and mentored junior developers. Much of my work
-                involves integrating third-party services and solving complex problems.
+            <p class="mt-4 text-lg leading-relaxed text-pretty text-indigo-pale">
+                I'm a lead developer who uses AI to solve problems faster without cutting corners. I've spent 12 years
+                in web development, the last 5 specialising in Laravel. I've built eCommerce platforms, led projects
+                that increased client revenue, and mentored junior developers. My time is now split between hands-on
+                architecture work and leading a team.
             </p>
+        </section>
+
+        <section class="mt-14">
+            <h2 class="text-3xl font-bold tracking-tight">How I use AI</h2>
+            <div class="mt-6 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+                {
+                    aiUses.map(({ title, text }) => (
+                        <div class="max-w-xl">
+                            <h3 class="flex items-baseline gap-3 text-xl font-semibold">
+                                <span aria-hidden="true" class="h-3 w-3 shrink-0 bg-coral" />
+                                {title}
+                            </h3>
+                            <p class="mt-2 text-lg leading-relaxed text-pretty text-indigo-pale">{text}</p>
+                        </div>
+                    ))
+                }
+            </div>
         </section>
 
         <section class="mt-14 max-w-3xl">

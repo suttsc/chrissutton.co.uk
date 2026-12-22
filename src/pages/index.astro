@@ -1,37 +1,107 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const scenes = [
+    {
+        title: 'Problems turn up in a mess.',
+        text: "Requirements change, teams grow and the code picks up loose ends. I like working on established products, where keeping things maintainable matters.",
+    },
+    {
+        title: 'I use AI to look at them from every side.',
+        text: 'I work with coding agents every day. Some sit beside me in the terminal, and others get on with a self-contained job in the background. It means I can try several answers before I pick one.',
+    },
+    {
+        title: 'Then I build the one that holds up.',
+        text: 'I set the design, the conventions and the hard rules. AI helps build against the tests, so we both know what done looks like. Everything gets read and reviewed before it ships.',
+    },
+    {
+        title: 'I bring the team with me.',
+        text: 'I split my time between architecture and people. I lead and support a team, and I stay close to the code while I do it.',
+    },
+];
 ---
 
 <Layout
     title="Chris Sutton, lead web developer"
-    description="Chris Sutton is a lead web developer in Taunton, Somerset, working mostly in PHP and Laravel."
+    description="Chris Sutton is a lead web developer in Taunton, Somerset, who builds web apps with Laravel and uses AI to solve problems."
 >
-    <canvas
-        id="squares"
-        role="img"
-        aria-label="Squares spelling Chris Sutton"
-        class="block h-[clamp(200px,min(48vw,52vh),560px)] w-full"></canvas>
+    <div class="relative -mt-21">
+        <canvas
+            id="squares"
+            role="img"
+            aria-label="Squares spelling Chris Sutton, which rearrange as you scroll"
+            class="pointer-events-none sticky top-0 z-10 block h-[50svh] w-full bg-indigo lg:z-0 lg:h-svh"></canvas>
 
-    <div
-        id="intro"
-        class="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-x-16 gap-y-8 px-5 py-8 sm:px-8"
-    >
-        <div class="max-w-2xl">
-            <h1 class="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl sm:leading-tight">
-                I build web apps and keep them tidy.
-            </h1>
-            <p class="mt-4 text-lg leading-relaxed text-indigo-pale">
-                I'm Chris Sutton, a lead web developer in Taunton, Somerset. I split my time between hands-on
-                architecture work and leading a team, mostly in PHP and Laravel.
-            </p>
+        <div class="relative -mt-[50svh] lg:-mt-[100svh]">
+            <div
+                id="hero"
+                class="relative z-20 mx-auto flex min-h-svh max-w-6xl flex-col justify-end px-5 pt-21 pb-8 [--name-gap:32] sm:px-8"
+            >
+                <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
+                    <div class="max-w-2xl">
+                        <h1
+                            class="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl sm:leading-tight"
+                        >
+                            I build web apps and keep them tidy.
+                        </h1>
+                        <p class="mt-4 text-lg leading-relaxed text-pretty text-indigo-pale">
+                            I'm Chris Sutton, a lead web developer in Taunton, Somerset. I work mostly in PHP and
+                            Laravel, and I use AI every day to solve problems.
+                        </p>
+                    </div>
+                    <button
+                        id="squares-toggle"
+                        type="button"
+                        hidden
+                        class="min-h-14 cursor-pointer bg-coral px-7 pt-1 text-lg font-semibold text-indigo-deep hover:bg-coral-pale"
+                        >Make a mess</button
+                    >
+                </div>
+                <a
+                    href="#story"
+                    class="mt-6 flex min-h-11 items-center gap-3 self-start text-lg font-semibold hover:text-coral-pale"
+                >
+                    <span aria-hidden="true" class="h-3 w-3 bg-coral motion-safe:animate-bounce"></span>
+                    Scroll to see how I work
+                </a>
+            </div>
+
+            {
+                scenes.map(({ title, text }, index) => (
+                    <section
+                        id={index === 0 ? 'story' : undefined}
+                        data-scene
+                        class="mx-auto flex min-h-[75svh] max-w-6xl items-center px-5 sm:px-8 lg:min-h-[130svh]"
+                    >
+                        <div class="max-w-xl lg:max-w-md">
+                            <h2 class="text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl sm:leading-tight">
+                                {title}
+                            </h2>
+                            <p class="mt-4 text-lg leading-relaxed text-pretty text-indigo-pale">{text}</p>
+                        </div>
+                    </section>
+                ))
+            }
+
+            <section
+                data-scene
+                class="mx-auto flex min-h-[60svh] max-w-6xl items-center px-5 sm:px-8 lg:min-h-svh"
+            >
+                <div class="max-w-xl lg:max-w-md">
+                    <h2 class="text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl sm:leading-tight">
+                        And it all ends up tidy.
+                    </h2>
+                    <p class="mt-4 text-lg leading-relaxed text-pretty text-indigo-pale">
+                        The CV has the detail: what I've worked on, what I use and how AI fits in.
+                    </p>
+                    <a
+                        href="/about/"
+                        class="mt-8 inline-flex min-h-14 items-center bg-coral px-7 pt-1 text-lg font-semibold text-indigo-deep hover:bg-coral-pale"
+                        >Read my CV</a
+                    >
+                </div>
+            </section>
         </div>
-        <button
-            id="squares-toggle"
-            type="button"
-            hidden
-            class="min-h-14 cursor-pointer bg-coral px-7 pt-1 text-lg font-semibold text-indigo-deep hover:bg-coral-pale"
-            >Make a mess</button
-        >
     </div>
 </Layout>
 

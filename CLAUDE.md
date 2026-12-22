@@ -28,7 +28,7 @@ Pushing to GitHub triggers a Cloudflare Pages build. The project settings must b
 
 ## Pages
 
-- `/`: `src/pages/index.astro`. Squares that spell Chris Sutton, an introduction and a "Make a mess" / "Refactor" button. The animation is `src/scripts/squares.ts`.
-- `/about/`: `src/pages/about.astro`. The CV.
+- `/`: `src/pages/index.astro`. 225 squares spell Chris Sutton, then rearrange into a new shape for each `[data-scene]` section as the page scrolls. The shapes are in `src/scripts/formations.ts`; scrolling and drawing are in `src/scripts/squares.ts`. Scenes and sections are matched by order, so adding one means adding a section, a formation and an entry in `delays`.
+- `/about/`: `src/pages/about.astro`. The CV, including how Chris uses AI.
 
 The layout is `src/layouts/Layout.astro`, with the header and footer in `src/components/`.
