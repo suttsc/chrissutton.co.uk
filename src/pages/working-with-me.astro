@@ -1,0 +1,68 @@
+---
+import PixelIcon from '../components/PixelIcon.astro';
+import Layout from '../layouts/Layout.astro';
+
+const sections = [
+    {
+        title: 'Normal operation',
+        icon: ['.......', '..#.#..', '.#...#.', '#..o..#', '.#...#.', '..#.#..', '.......'],
+        text: ['I like staying close to the code while I lead and support the team. I do my best work in collaborative teams, on established products where maintainability matters.'],
+    },
+    {
+        title: 'Giving feedback',
+        icon: ['#######', '#.....#', '#.#.o.#', '#.....#', '#######', '.##....', '.#.....'],
+        text: ["I try to care about the person and be clear about the problem. If I'm being vague, call me out. If I've got something wrong, say so, in front of the team if that's where it came up."],
+    },
+    {
+        title: 'Getting a decision',
+        icon: ['##...oo', '##...oo', '.#...#.', '.##.##.', '...#...', '...#...', '...#...'],
+        text: ["Bring me the problem, two options and the one you'd pick. My first question is usually what happens if we do nothing."],
+    },
+    {
+        title: 'Use with AI',
+        icon: ['...o...', '...#...', '#######', '#.#.#.#', '#.....#', '#.###.#', '#######'],
+        text: ['AI can write it, but a person decides whether we should build it and a person reviews it.'],
+    },
+    {
+        title: 'Known faults',
+        icon: ['...#...', '..###..', '..#.#..', '.##.##.', '.#####.', '###o###', '#######'],
+        text: [
+            'I can spend too long tidying something that already works.',
+            "I get excited about a new tool before I've checked whether we need it.",
+        ],
+    },
+    {
+        title: 'Spare parts',
+        icon: ['.......', '.##.##.', '#####o#', '#######', '.#####.', '..###..', '...#...'],
+        text: ["Away from a screen I'm usually running, or chilling with the family."],
+    },
+];
+---
+
+<Layout
+    title="How to work with Chris Sutton"
+    description="A short manual for working with Chris Sutton: feedback, decisions, AI and known faults."
+>
+    <div class="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
+        <h1 class="text-5xl font-bold tracking-tight text-balance sm:text-7xl">How to work with me</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-indigo-pale">
+            A short manual. Read it before our first stand-up and keep it for later.
+        </p>
+
+        <div class="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-2">
+            {
+                sections.map(({ title, icon, text }) => (
+                    <section class="flex max-w-xl gap-6">
+                        <PixelIcon rows={icon} />
+                        <div>
+                            <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+                            {text.map((paragraph) => (
+                                <p class="mt-3 text-lg leading-relaxed text-pretty text-indigo-pale">{paragraph}</p>
+                            ))}
+                        </div>
+                    </section>
+                ))
+            }
+        </div>
+    </div>
+</Layout>

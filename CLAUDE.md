@@ -30,5 +30,6 @@ Pushing to GitHub triggers a Cloudflare Pages build. The project settings must b
 
 - `/`: `src/pages/index.astro`. 225 squares spell Chris Sutton, then rearrange into a new shape for each `[data-scene]` section as the page scrolls. The shapes are in `src/scripts/formations.ts`; scrolling and drawing are in `src/scripts/squares.ts`. Scenes and sections are matched by order, so adding one means adding a section, a formation and an entry in `delays`.
 - `/about/`: `src/pages/about.astro`. The CV, including how Chris uses AI.
+- `/working-with-me/`: `src/pages/working-with-me.astro`. A short manual for colleagues. Its icons are drawn from text rows by `src/components/PixelIcon.astro`.
 
-The layout is `src/layouts/Layout.astro`, with the header and footer in `src/components/`.
+The layout is `src/layouts/Layout.astro`, with the header and footer in `src/components/`. The homepage canvas sits under the header and assumes it is one line, 84px tall.
