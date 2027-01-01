@@ -12,7 +12,7 @@ async function isMoving(page: Page): Promise<boolean> {
     return before !== (await drawing(page));
 }
 
-for (const path of ['/', '/about/']) {
+for (const path of ['/', '/about/', '/working-with-me/']) {
     test(`${path} loads without errors or sideways scrolling`, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (error) => errors.push(error.message));
@@ -86,4 +86,13 @@ test('the header links to the CV', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'How I use AI' })).toBeVisible();
     await expect(page.getByText('PHP 8.5')).toBeVisible();
     await expect(page.getByRole('main')).not.toContainText('£');
+});
+
+test('the header links to the working with me page', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Working with me' }).click();
+
+    await expect(page).toHaveURL('/working-with-me/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('How to work with me');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6);
 });

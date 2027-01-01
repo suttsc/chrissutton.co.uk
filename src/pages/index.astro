@@ -37,7 +37,10 @@ const scenes = [
                 id="hero"
                 class="relative z-20 mx-auto flex min-h-svh max-w-6xl flex-col justify-end px-5 pt-21 pb-8 [--name-gap:32] sm:px-8"
             >
-                <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
+                {/* The margin keeps room for the name on short screens. */}
+                <div
+                    class="mt-[calc(46vw+1.5rem)] flex flex-wrap items-end justify-between gap-x-16 gap-y-8 sm:mt-[min(16rem,50svh-5.5rem)]"
+                >
                     <div class="max-w-2xl">
                         <h1
                             class="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl sm:leading-tight"
