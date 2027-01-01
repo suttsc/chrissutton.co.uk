@@ -1,0 +1,16 @@
+---
+const links = [
+    { text: 'Email me', href: 'mailto:suttsc@gmail.com' },
+    { text: 'LinkedIn', href: 'https://www.linkedin.com/in/chris-sutton-869215251' },
+];
+---
+
+<footer class="mx-auto flex w-full max-w-6xl flex-wrap gap-x-8 px-5 py-6 sm:px-8">
+    {
+        links.map(({ text, href }) => (
+            <a href={href} class="flex min-h-11 items-center underline underline-offset-4 hover:text-coral-pale">
+                {text}
+            </a>
+        ))
+    }
+</footer>

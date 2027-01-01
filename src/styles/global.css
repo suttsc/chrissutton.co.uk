@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/epilogue';
+
+@theme {
+    --font-sans: 'Epilogue Variable', sans-serif;
+    --color-indigo: #2a226f;
+    --color-indigo-deep: #1b1550;
+    --color-indigo-pale: #dcd9f5;
+    --color-coral: #ff7a59;
+    --color-coral-pale: #ffb199;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 3px solid var(--color-coral-pale);
+        outline-offset: 4px;
+    }
+}
